@@ -129,6 +129,8 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
       Brukeren slettes via API i `afterEach`. `testIdAttribute: 'data-qa'` i konfigurasjonen.
 - [x] Nettsiden svarer av og til «queue full» (overbelastet). Valgt av brukeren:
       `retries: 1` lokalt (2 på CI) og `workers: 2`. Skyldes feil siden, vises testen som «flaky».
+- [x] Steg 6: GitHub Actions (`.github/workflows/playwright.yml`) lagt til, med statusmerke i README.
+      Kjører ved push og pull request til main, og kan startes manuelt. HTML-rapporten lastes opp.
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)

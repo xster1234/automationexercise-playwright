@@ -1,5 +1,7 @@
 # automationexercise-playwright
 
+[![Playwright Tests](https://github.com/xster1234/automationexercise-playwright/actions/workflows/playwright.yml/badge.svg)](https://github.com/xster1234/automationexercise-playwright/actions/workflows/playwright.yml)
+
 Automated UI and API tests for [automationexercise.com](https://automationexercise.com/),
 written with [Playwright Test](https://playwright.dev/) and TypeScript.
 
@@ -32,5 +34,11 @@ tests/api/     API tests (no browser)
 pages/         Page Object Model classes
 test-data/     Test data and helpers
 ```
+
+## Continuous integration
+
+GitHub Actions runs all tests on every push to `main` and on every pull request
+(see `.github/workflows/playwright.yml`). The HTML report from each run can be
+downloaded from the run's summary page under **Artifacts**.
 
 See [PLAN.md](PLAN.md) for the plan and the reasoning behind the choices.
