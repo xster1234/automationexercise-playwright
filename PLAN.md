@@ -121,6 +121,9 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] Steg 3: første UI-test (`tests/ui/home.spec.ts`) med `BasePage`/`HomePage`.
       Cookie-vinduet håndteres med `page.addLocatorHandler` i `BasePage.open()`;
       bevist at klikk blokkeres uten den og virker med den.
+- [x] Snarveier lagt til: `npm run test:headed` og `npm run test:watch` (UI Mode)
+- [x] Steg 4: tre nye API-tester (feil metode, søk, søk uten søkeord). Søket treffer
+      både produktnavn og kategori, så testen godtar treff i begge.
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)

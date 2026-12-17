@@ -25,4 +25,49 @@ test.describe('Products API', () => {
       });
     }
   });
+
+  test('POST /api/productsList is not supported', async ({ request }) => {
+    const response = await request.post('/api/productsList');
+
+    expect(response.status()).toBe(200);
+    const body = await response.json();
+    expect(body).toEqual({
+      responseCode: 405,
+      message: 'This request method is not supported.',
+    });
+  });
+});
+
+test.describe('Search Product API', () => {
+  test('POST /api/searchProduct returns only products that match the search term', async ({ request }) => {
+    const searchTerm = 'top';
+
+    // "form" sends the data the same way an HTML form does.
+    const response = await request.post('/api/searchProduct', {
+      form: { search_product: searchTerm },
+    });
+
+    expect(response.status()).toBe(200);
+    const body = await response.json();
+    expect(body.responseCode).toBe(200);
+    expect(body.products.length).toBeGreaterThan(0);
+
+    // The search matches the product name or its category, so each
+    // product must contain the search term in one of them.
+    for (const product of body.products) {
+      const nameAndCategory = `${product.name} ${product.category.category}`.toLowerCase();
+      expect(nameAndCategory, `product "${product.name}"`).toContain(searchTerm);
+    }
+  });
+
+  test('POST /api/searchProduct without a search term returns "bad request"', async ({ request }) => {
+    const response = await request.post('/api/searchProduct');
+
+    expect(response.status()).toBe(200);
+    const body = await response.json();
+    expect(body).toEqual({
+      responseCode: 400,
+      message: 'Bad request, search_product parameter is missing in POST request.',
+    });
+  });
 });
