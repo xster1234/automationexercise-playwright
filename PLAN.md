@@ -117,8 +117,8 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] Mappen er åpnet i VS Code
 - [x] Git-navn og e-post er satt (GitHubs noreply-adresse)
 - [x] Steg 1: prosjektoppsett ferdig og første commit laget
-- [ ] GitHub-repo opprettes via **"Publish to GitHub"** i VS Code (brukeren gjør dette selv).
-      `gh` CLI og Homebrew er ikke installert, og det trengs ikke.
+- [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
+      Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)
 - [x] Språk: engelske testnavn og kommentarer i koden, forklaringer på norsk i chatten (godkjent)
 
