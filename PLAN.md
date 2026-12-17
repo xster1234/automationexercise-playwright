@@ -117,6 +117,7 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] Mappen er åpnet i VS Code
 - [x] Git-navn og e-post er satt (GitHubs noreply-adresse)
 - [x] Steg 1: prosjektoppsett ferdig og første commit laget
+- [x] Steg 2: første API-test (`tests/api/products.spec.ts`) består, og er sjekket at den kan feile
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)
