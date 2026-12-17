@@ -124,6 +124,11 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] Snarveier lagt til: `npm run test:headed` og `npm run test:watch` (UI Mode)
 - [x] Steg 4: tre nye API-tester (feil metode, søk, søk uten søkeord). Søket treffer
       både produktnavn og kategori, så testen godtar treff i begge.
+- [x] Steg 5: registrering (hele skjemaet i UI) og innlogging (bruker lages via API),
+      med `LoginPage`, `SignupPage`, `test-data/users.ts` og `test-data/accountApi.ts`.
+      Brukeren slettes via API i `afterEach`. `testIdAttribute: 'data-qa'` i konfigurasjonen.
+- [x] Nettsiden svarer av og til «queue full» (overbelastet). Valgt av brukeren:
+      `retries: 1` lokalt (2 på CI) og `workers: 2`. Skyldes feil siden, vises testen som «flaky».
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)

@@ -9,11 +9,14 @@ export class BasePage {
   readonly page: Page;
   readonly header: Locator;
   readonly logo: Locator;
+  /** The "Logged in as <name>" text in the menu. Only shown when logged in. */
+  readonly loggedInAs: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.header = page.locator('#header');
     this.logo = page.getByAltText('Website for automation practice');
+    this.loggedInAs = this.header.getByText('Logged in as');
   }
 
   /** Opens a page on the site, e.g. open('/products'). */
