@@ -118,6 +118,9 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] Git-navn og e-post er satt (GitHubs noreply-adresse)
 - [x] Steg 1: prosjektoppsett ferdig og første commit laget
 - [x] Steg 2: første API-test (`tests/api/products.spec.ts`) består, og er sjekket at den kan feile
+- [x] Steg 3: første UI-test (`tests/ui/home.spec.ts`) med `BasePage`/`HomePage`.
+      Cookie-vinduet håndteres med `page.addLocatorHandler` i `BasePage.open()`;
+      bevist at klikk blokkeres uten den og virker med den.
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)
