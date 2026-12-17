@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Environment files and OS clutter
+.env
+.DS_Store

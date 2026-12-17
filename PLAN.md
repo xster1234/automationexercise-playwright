@@ -1,0 +1,125 @@
+# Plan: Testautomatisering for automationexercise.com
+
+> **Til Claude i ny samtale:** Les denne filen først. Den beskriver mål, prinsipper,
+> struktur og hvor langt vi har kommet. Planen er **godkjent** (2026-12-17).
+> Fortsett med neste steg som ikke er ferdig, og vent på godkjenning etter hvert steg.
+
+## Mål
+
+Lage et testautomatiseringsprosjekt for https://automationexercise.com/ med
+automatiserte tester for både **UI** og **API**.
+
+- Playwright Test
+- TypeScript
+- VS Code
+- Koden versjonshåndteres på GitHub
+
+## Om brukeren
+
+Brukeren har QA- og testerfaring, men er ikke spesielt sterk på programmering.
+Claude skal fungere som en erfaren testautomatiseringsutvikler og veileder,
+og forklare kode og valg på en enkel måte, på norsk.
+
+## Prinsipper
+
+1. Bruk Playwright Test.
+2. Legg UI-tester og API-tester i hver sin mappe.
+3. Bruk Page Object Model for UI-testene.
+4. Bruk gode assertions og tydelige testbeskrivelser.
+5. Følg anbefalte prinsipper for vedlikeholdbar testautomatisering.
+6. Unngå unødvendig komplisert kode.
+7. Forklar koden og de tekniske valgene på en enkel måte.
+8. Lag få tester om gangen. Prosjektet bygges og verifiseres steg for steg.
+9. Kjør testene etter hver større endring.
+10. Ikke endre eksisterende kode uten å forklare hvorfor.
+
+## Analyse av nettsiden
+
+| Del | Innhold | Hvordan vi tester |
+|---|---|---|
+| UI | Innlogging, registrering, produkter, søk, handlekurv, kasse, kontaktskjema | Playwright styrer en ekte nettleser |
+| API | 14 dokumenterte endepunkter (se `/api_list`): produktliste, søk, opprett/slett bruker m.m. | Playwrights `request`, uten nettleser |
+
+Tre ting å ta hensyn til:
+
+1. **API-et svarer med HTTP 200 også når noe går galt.** Den egentlige statusen
+   ligger i feltet `responseCode` i svaret, for eksempel
+   `{"responseCode": 200, "products": [...]}`. Testene må sjekke begge.
+2. **Siden har reklame og et vindu for samtykke til informasjonskapsler (cookies).**
+   Dette kan gjøre UI-tester ustabile og bør håndteres på ett sted.
+3. **Siden deles av mange brukere.** Hver test lager sine egne data
+   (f.eks. unik e-post) og rydder opp etter seg (sletter brukeren).
+
+## Foreslått prosjektstruktur
+
+```
+automationexercise-playwright/
+├── tests/
+│   ├── ui/                      ← UI-tester (bruker Page Objects)
+│   │   └── home.spec.ts
+│   └── api/                     ← API-tester (ingen nettleser)
+│       └── products.spec.ts
+├── pages/                       ← Page Object Model
+│   ├── BasePage.ts              ← felles ting (meny, cookie-vindu)
+│   └── HomePage.ts
+├── test-data/                   ← testdata og hjelpefunksjoner
+│   └── users.ts
+├── playwright.config.ts         ← felles innstillinger (URL, nettlesere, rapport)
+├── tsconfig.json
+├── package.json                 ← avhengigheter og npm-scripts
+├── .gitignore
+├── .github/workflows/
+│   └── playwright.yml           ← kjører testene på GitHub (senere steg)
+├── PLAN.md                      ← denne filen
+└── README.md
+```
+
+Begrunnelse:
+
+- **`tests/ui` og `tests/api` hver for seg.** I `playwright.config.ts` lages to
+  prosjekter (`ui` og `api`), slik at de kan kjøres hver for seg med
+  `npm run test:ui` og `npm run test:api`.
+- **`pages/` utenfor `tests/`.** Page Objects er ikke tester, men beskriver hvordan
+  man bruker en side. Testen sier *hva* som skal skje, Page Object *hvordan*.
+- **Ingen ekstra rammeverk.** Bare det Playwright Test har innebygd.
+- **`baseURL` i konfigurasjonen**, slik at testene kan bruke `page.goto('/')`.
+
+## Tekniske valg
+
+| Valg | Begrunnelse |
+|---|---|
+| Finn elementer med `getByRole`, `getByText` og `data-qa` | Anbefalt av Playwright, og mer robust enn CSS/XPath |
+| Web-first assertions (`await expect(locator).toBeVisible()`) | Venter automatisk, så vi trenger aldri `waitForTimeout` |
+| Testnavn beskriver forventet oppførsel | Rapporten kan leses som en spesifikasjon |
+| Uavhengige tester | Kan kjøres i hvilken som helst rekkefølge og samtidig |
+| Trace og skjermbilde bare ved feil | God feilsøking uten store rapporter |
+| HTML-rapport | Åpnes med `npx playwright show-report` |
+
+## Plan i små steg
+
+Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning.
+
+| Steg | Innhold | Tester |
+|---|---|---|
+| 1 | Prosjektoppsett: npm, Playwright, TypeScript, konfigurasjon, `.gitignore`, README, første commit og publisering til GitHub | 0 |
+| 2 | Første API-test: `GET /api/productsList` returnerer en produktliste | 1 |
+| 3 | Første UI-test med Page Object: forsiden lastes (`BasePage` og `HomePage`) | 1 |
+| 4 | Flere API-tester (søk etter produkt, feil HTTP-metode) | 2–3 |
+| 5 | UI-flyt: registrere bruker og logge inn (`LoginPage`), med opprydding via API | 1–2 |
+| 6 | GitHub Actions, slik at testene kjøres automatisk ved hver push | – |
+| 7+ | Handlekurv, produktsøk, kontaktskjema m.m. | etter avtale |
+
+## Status og åpne punkter (oppdatert 2026-12-17)
+
+- [x] **Planen er godkjent** (2026-12-17)
+- [x] Node.js oppdatert: maskinen har nå v26.15.0 (LTS) og npm 11.21.3
+- [x] Prosjektmappen er opprettet: `/Users/pocketvalley/automationexercise-playwright`
+- [x] Mappen er åpnet i VS Code
+- [x] Git-navn og e-post er satt (GitHubs noreply-adresse)
+- [x] Steg 1: prosjektoppsett ferdig og første commit laget
+- [ ] GitHub-repo opprettes via **"Publish to GitHub"** i VS Code (brukeren gjør dette selv).
+      `gh` CLI og Homebrew er ikke installert, og det trengs ikke.
+- [x] Nettlesere: bare Chromium foreløpig (godkjent)
+- [x] Språk: engelske testnavn og kommentarer i koden, forklaringer på norsk i chatten (godkjent)
+
+Merk: Det gamle prosjektet i `/Users/pocketvalley/Playwright` skal ikke røres.
