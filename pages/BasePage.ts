@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /**
  * Things that are shared by every page on the site:
@@ -19,8 +19,8 @@ export class BasePage {
     this.loggedInAs = this.header.getByText('Logged in as');
   }
 
-  /** Opens a page on the site, e.g. open('/products'). */
-  protected async open(path: string): Promise<void> {
+  /** Opens a page on the site, e.g. goto('/products'). Used by each page's open(). */
+  protected async goto(path: string): Promise<void> {
     // The cookie consent dialog can show up at any time and block clicks.
     // addLocatorHandler tells Playwright: "if this dialog is in the way,
     // click Consent and carry on". This is the one place we handle it.
@@ -31,6 +31,15 @@ export class BasePage {
       },
     );
     await this.page.goto(path);
+  }
+
+  /**
+   * After "Add to cart" the site shows an "Added!" dialog.
+   * This waits for it and closes it with "Continue Shopping".
+   */
+  protected async closeAddedToCartDialog(): Promise<void> {
+    await expect(this.page.getByRole('heading', { name: 'Added!' })).toBeVisible();
+    await this.page.getByRole('button', { name: 'Continue Shopping' }).click();
   }
 
   /** A link in the main menu at the top of the page, e.g. "Products". */

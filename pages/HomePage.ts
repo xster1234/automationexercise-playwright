@@ -11,6 +11,6 @@ export class HomePage extends BasePage {
   }
 
   async open(): Promise<void> {
-    await super.open('/');
+    await this.goto('/');
   }
 }

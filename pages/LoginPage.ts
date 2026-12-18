@@ -28,7 +28,7 @@ export class LoginPage extends BasePage {
   }
 
   async open(): Promise<void> {
-    await super.open('/login');
+    await this.goto('/login');
   }
 
   async login(email: string, password: string): Promise<void> {
