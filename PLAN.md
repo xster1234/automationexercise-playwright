@@ -145,6 +145,9 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] Reklame blokkeres i `BasePage.goto()` med `page.route` (Googles annonsedomener). Det samme
       Google-skriptet laster også cookie-vinduet, så det dukker ikke lenger opp; `addLocatorHandler`
       står igjen som sikkerhetsnett. Etterpå: 0 feil fra reklame; gjenværende feil er «queue full».
+- [x] CI feilet igjen 2026-12-18: Cloudflare viste en robotsjekk («One moment, please…») med HTTP 200,
+      så 403-sjekken slapp den gjennom. Sjekken ser nå på innholdet: testene kjøres bare hvis
+      `/api/productsList` svarer med JSON som inneholder `responseCode`.
 - [ ] Steg 8+: velges sammen med brukeren (produktsøk i UI, kontaktskjema, negative innloggingstester m.m.)
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.

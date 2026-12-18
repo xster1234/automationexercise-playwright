@@ -31,19 +31,25 @@ jobs:
         run: npm run typecheck
 
       # The site is protected by Cloudflare, which sometimes blocks GitHub's
-      # servers with HTTP 403. Then every test would fail although the code is
-      # fine. In that case we skip the tests and show a warning instead.
-      # Any other answer (also "queue full") runs the tests as normal.
+      # servers: either with HTTP 403, or with a "Please wait while your request
+      # is being verified" page that comes with HTTP 200. Then every test would
+      # fail although the code is fine. So we ask the API once and look at the
+      # answer itself: a real answer is JSON with "responseCode" in it.
+      # Anything else means GitHub is not let in, and the tests are skipped
+      # with a warning instead.
       - name: Check that the site lets GitHub in
         id: site
         run: |
-          status=$(curl -s -o /dev/null -w "%{http_code}" https://automationexercise.com/api/productsList)
-          echo "The site answered HTTP $status"
-          if [ "$status" = "403" ]; then
-            echo "::warning title=Tests skipped::automationexercise.com blocked GitHub's server (HTTP 403 from Cloudflare). The tests were not run. Try 'Re-run jobs' later."
-            echo "blocked=true" >> "$GITHUB_OUTPUT"
-          else
+          answer=$(curl -s -w "\nHTTP %{http_code}" https://automationexercise.com/api/productsList)
+          echo "The site answered: $(echo "$answer" | tail -n 1)"
+          if echo "$answer" | grep -q '"responseCode"'; then
             echo "blocked=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "First part of the answer:"
+            echo "$answer" | head -c 300
+            echo
+            echo "::warning title=Tests skipped::automationexercise.com did not let GitHub's server in (no real API answer, probably Cloudflare's bot check). The tests were not run. Try 'Re-run jobs' later."
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install Chromium browser
