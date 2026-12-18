@@ -27,19 +27,37 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Chromium browser
-        run: npx playwright install --with-deps chromium
-
       - name: Check TypeScript
         run: npm run typecheck
 
+      # The site is protected by Cloudflare, which sometimes blocks GitHub's
+      # servers with HTTP 403. Then every test would fail although the code is
+      # fine. In that case we skip the tests and show a warning instead.
+      # Any other answer (also "queue full") runs the tests as normal.
+      - name: Check that the site lets GitHub in
+        id: site
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" https://automationexercise.com/api/productsList)
+          echo "The site answered HTTP $status"
+          if [ "$status" = "403" ]; then
+            echo "::warning title=Tests skipped::automationexercise.com blocked GitHub's server (HTTP 403 from Cloudflare). The tests were not run. Try 'Re-run jobs' later."
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "blocked=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Chromium browser
+        if: steps.site.outputs.blocked == 'false'
+        run: npx playwright install --with-deps chromium
+
       - name: Run Playwright tests
+        if: steps.site.outputs.blocked == 'false'
         run: npm test
 
       # Save the HTML report, also when tests fail, so it can be downloaded
       # from the run's summary page on GitHub.
       - name: Upload test report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.site.outputs.blocked == 'false' }}
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report

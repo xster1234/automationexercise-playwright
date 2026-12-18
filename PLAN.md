@@ -136,6 +136,9 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
       og `test-data/products.ts`. Produkter finnes via ID, ikke navn: Google-reklame legger av og til
       inn lenker i produktnavnene. `BasePage.open()` er omdøpt til `goto()` (TypeScript tillot ikke
       at `ProductDetailsPage.open(productId)` hadde andre parametre enn basisklassen).
+- [x] CI-kjøring feilet 2026-12-18: Cloudflare blokkerte GitHubs servere (alle svar HTTP 403,
+      tom side i nettleseren). Ikke en feil i koden. Valgt av brukeren: arbeidsflyten sjekker først
+      om siden svarer 403; i så fall hoppes testene over med en advarsel. Andre svar kjører testene.
 - [ ] Steg 8+: velges sammen med brukeren (produktsøk i UI, kontaktskjema, negative innloggingstester m.m.)
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.

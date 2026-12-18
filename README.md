@@ -41,4 +41,9 @@ GitHub Actions runs all tests on every push to `main` and on every pull request
 (see `.github/workflows/playwright.yml`). The HTML report from each run can be
 downloaded from the run's summary page under **Artifacts**.
 
+The site is protected by Cloudflare, which sometimes blocks GitHub's servers
+(HTTP 403). The workflow checks this first: if the site is blocked, the tests are
+skipped and the run shows a "Tests skipped" warning instead of failing. Use
+**Re-run jobs** on GitHub to try again later.
+
 See [PLAN.md](PLAN.md) for the plan and the reasoning behind the choices.
