@@ -16,6 +16,10 @@ export default defineConfig({
   // Run at most 2 tests at the same time, so we put less load on the site.
   workers: 2,
 
+  // SLOW_MO is set by "npm run test:show" so you can follow the tests with your eyes.
+  // A slowed-down test needs more time, so the time limit per test is raised too.
+  timeout: process.env.SLOW_MO ? 120_000 : 30_000,
+
   // List output in the terminal, plus an HTML report (open with: npm run report).
   reporter: [['list'], ['html', { open: 'never' }]],
 
@@ -28,6 +32,8 @@ export default defineConfig({
     // Save a trace and a screenshot only when a test fails.
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // Pause (in milliseconds) before every browser action. 0 = full speed.
+    launchOptions: { slowMo: Number(process.env.SLOW_MO) || 0 },
   },
 
   // Two projects, so UI and API tests can be run separately.

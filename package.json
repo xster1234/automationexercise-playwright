@@ -9,6 +9,7 @@
     "test:api": "playwright test --project=api",
     "test:headed": "playwright test --project=ui --headed",
     "test:watch": "playwright test --ui",
+    "test:show": "SLOW_MO=500 playwright test --project=ui --headed --workers=1",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit"
   },

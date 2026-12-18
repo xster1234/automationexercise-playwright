@@ -22,6 +22,7 @@ npx playwright install chromium
 | `npm run test:api` | Run only the API tests |
 | `npm run test:ui` | Run only the UI tests |
 | `npm run test:headed` | Run the UI tests with a visible browser window |
+| `npm run test:show` | Run the UI tests one at a time in a visible, slowed-down browser, to watch what they do |
 | `npm run test:watch` | Open Playwright UI Mode to run tests and step through them visually |
 | `npm run report` | Open the HTML report from the last run |
 | `npm run typecheck` | Check the TypeScript code for type errors |
