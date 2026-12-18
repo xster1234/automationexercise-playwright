@@ -57,8 +57,10 @@ automationexercise-playwright/
 ├── tests/
 │   ├── ui/                      ← UI-tester (bruker Page Objects)
 │   │   └── home.spec.ts
-│   └── api/                     ← API-tester (ingen nettleser)
-│       └── products.spec.ts
+│   ├── api/                     ← API-tester (ingen nettleser)
+│   │   └── products.spec.ts
+│   └── e2e/                     ← hele kundereiser på tvers av sider
+│       └── checkout.spec.ts
 ├── pages/                       ← Page Object Model
 │   ├── BasePage.ts              ← felles ting (meny, cookie-vindu)
 │   └── HomePage.ts
@@ -151,7 +153,13 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] Steg 8: negative UI-tester i `tests/ui/account.spec.ts`: innlogging med feil passord, og registrering
       med e-post som allerede finnes. Feilmeldingene har verken `data-qa` eller rolle, så `LoginPage` finner
       dem som det røde `<p>`-elementet i hvert skjema (`loginError`, `signupError`). Bevist at testene kan feile.
-- [ ] Steg 9+: velges sammen med brukeren (foreslått: API-tester for `verifyLogin`, produktsøk i UI, kontaktskjema m.m.)
+- [x] Steg 9: første E2E-test (`tests/e2e/checkout.spec.ts`): innlogget kunde kjøper to produkter, kassen viser
+      riktig adresse og totalbeløp, betaling gir «Order Placed!», og handlekurven er tom etterpå.
+      Egen mappe `tests/e2e` og eget prosjekt `e2e` (tidsgrense 60 s), `npm run test:e2e`.
+      `test:headed` og `test:show` kjører nå både UI og E2E. Nye Page Objects: `CheckoutPage`, `PaymentPage`;
+      `CartPage.proceedToCheckout()`; `test-data/payment.ts` (testkort). Stegene er delt opp med `test.step`.
+- [ ] Steg 10+: velges sammen med brukeren (foreslått: E2E gjest registrerer seg i kassen, last ned faktura,
+      API-tester for `verifyLogin`, produktsøk i UI, kontaktskjema m.m.)
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)

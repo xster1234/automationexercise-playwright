@@ -36,7 +36,7 @@ export default defineConfig({
     launchOptions: { slowMo: Number(process.env.SLOW_MO) || 0 },
   },
 
-  // Two projects, so UI and API tests can be run separately.
+  // Three projects, so API, UI and E2E tests can be run separately.
   projects: [
     {
       name: 'api',
@@ -46,6 +46,14 @@ export default defineConfig({
       name: 'ui',
       testDir: './tests/ui',
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      // End-to-end tests: whole customer journeys across many pages.
+      // They have more steps than the UI tests, so they get twice the time.
+      name: 'e2e',
+      testDir: './tests/e2e',
+      use: { ...devices['Desktop Chrome'] },
+      timeout: process.env.SLOW_MO ? 240_000 : 60_000,
     },
   ],
 });

@@ -21,8 +21,9 @@ npx playwright install chromium
 | `npm test` | Run all tests |
 | `npm run test:api` | Run only the API tests |
 | `npm run test:ui` | Run only the UI tests |
-| `npm run test:headed` | Run the UI tests with a visible browser window |
-| `npm run test:show` | Run the UI tests one at a time in a visible, slowed-down browser, to watch what they do |
+| `npm run test:e2e` | Run only the end-to-end tests (whole customer journeys) |
+| `npm run test:headed` | Run the UI and E2E tests with a visible browser window |
+| `npm run test:show` | Run the UI and E2E tests one at a time in a visible, slowed-down browser, to watch what they do |
 | `npm run test:watch` | Open Playwright UI Mode to run tests and step through them visually |
 | `npm run report` | Open the HTML report from the last run |
 | `npm run typecheck` | Check the TypeScript code for type errors |
@@ -30,7 +31,8 @@ npx playwright install chromium
 ## Project structure
 
 ```
-tests/ui/      UI tests (use Page Objects)
+tests/ui/      UI tests, one feature at a time (use Page Objects)
+tests/e2e/     End-to-end tests: whole customer journeys (use Page Objects)
 tests/api/     API tests (no browser)
 pages/         Page Object Model classes
 test-data/     Test data and helpers

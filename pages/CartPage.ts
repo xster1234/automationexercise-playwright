@@ -37,6 +37,11 @@ export class CartPage extends BasePage {
     return this.row(productId).locator('.cart_total');
   }
 
+  /** Goes on to the checkout page. Only works when logged in. */
+  async proceedToCheckout(): Promise<void> {
+    await this.page.getByText('Proceed To Checkout').click();
+  }
+
   async remove(productId: number): Promise<void> {
     await this.row(productId).locator('.cart_quantity_delete').click();
   }
