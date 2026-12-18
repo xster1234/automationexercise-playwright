@@ -131,6 +131,8 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
       `retries: 1` lokalt (2 på CI) og `workers: 2`. Skyldes feil siden, vises testen som «flaky».
 - [x] Steg 6: GitHub Actions (`.github/workflows/playwright.yml`) lagt til, med statusmerke i README.
       Kjører ved push og pull request til main, og kan startes manuelt. HTML-rapporten lastes opp.
+      Første kjøring på GitHub var grønn (2026-12-18).
+- [ ] Steg 7+: velges sammen med brukeren (handlekurv, produktsøk i UI, kontaktskjema m.m.)
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)
