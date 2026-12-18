@@ -44,4 +44,26 @@ test.describe('User account', () => {
 
     await expect(loginPage.loggedInAs).toHaveText(`Logged in as ${user.name}`);
   });
+
+  test('login with wrong password shows an error and the user stays logged out', async ({ page, request }) => {
+    await createAccountViaApi(request, user);
+    const loginPage = new LoginPage(page);
+
+    await loginPage.open();
+    await loginPage.login(user.email, 'WrongPassword123!');
+
+    await expect(loginPage.loginError).toHaveText('Your email or password is incorrect!');
+    await expect(loginPage.loggedInAs).toBeHidden();
+  });
+
+  test('signup with an email that is already registered shows an error', async ({ page, request }) => {
+    await createAccountViaApi(request, user);
+    const loginPage = new LoginPage(page);
+
+    await loginPage.open();
+    await loginPage.startSignup(user.name, user.email);
+
+    await expect(loginPage.signupError).toHaveText('Email Address already exist!');
+    await expect(loginPage.loggedInAs).toBeHidden();
+  });
 });

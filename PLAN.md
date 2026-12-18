@@ -109,7 +109,7 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 | 6 | GitHub Actions, slik at testene kjøres automatisk ved hver push | – |
 | 7+ | Handlekurv, produktsøk, kontaktskjema m.m. | etter avtale |
 
-## Status og åpne punkter (oppdatert 2026-12-17)
+## Status og åpne punkter (oppdatert 2026-12-18)
 
 - [x] **Planen er godkjent** (2026-12-17)
 - [x] Node.js oppdatert: maskinen har nå v26.15.0 (LTS) og npm 11.21.3
@@ -148,7 +148,10 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] CI feilet igjen 2026-12-18: Cloudflare viste en robotsjekk («One moment, please…») med HTTP 200,
       så 403-sjekken slapp den gjennom. Sjekken ser nå på innholdet: testene kjøres bare hvis
       `/api/productsList` svarer med JSON som inneholder `responseCode`.
-- [ ] Steg 8+: velges sammen med brukeren (produktsøk i UI, kontaktskjema, negative innloggingstester m.m.)
+- [x] Steg 8: negative UI-tester i `tests/ui/account.spec.ts`: innlogging med feil passord, og registrering
+      med e-post som allerede finnes. Feilmeldingene har verken `data-qa` eller rolle, så `LoginPage` finner
+      dem som det røde `<p>`-elementet i hvert skjema (`loginError`, `signupError`). Bevist at testene kan feile.
+- [ ] Steg 9+: velges sammen med brukeren (foreslått: API-tester for `verifyLogin`, produktsøk i UI, kontaktskjema m.m.)
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
 - [x] Nettlesere: bare Chromium foreløpig (godkjent)

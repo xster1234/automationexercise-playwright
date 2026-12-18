@@ -9,10 +9,14 @@ export class LoginPage extends BasePage {
   readonly loginEmail: Locator;
   readonly loginPassword: Locator;
   readonly loginButton: Locator;
+  /** The red error text under the login form, e.g. "Your email or password is incorrect!" */
+  readonly loginError: Locator;
 
   readonly signupName: Locator;
   readonly signupEmail: Locator;
   readonly signupButton: Locator;
+  /** The red error text under the signup form, e.g. "Email Address already exist!" */
+  readonly signupError: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -25,6 +29,11 @@ export class LoginPage extends BasePage {
     this.signupName = page.getByTestId('signup-name');
     this.signupEmail = page.getByTestId('signup-email');
     this.signupButton = page.getByTestId('signup-button');
+
+    // The error messages have no data-qa or role. They are the red paragraph
+    // inside each form, so we look for that within the right form.
+    this.loginError = page.locator('.login-form p[style*="color: red"]');
+    this.signupError = page.locator('.signup-form p[style*="color: red"]');
   }
 
   async open(): Promise<void> {
