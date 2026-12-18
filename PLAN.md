@@ -142,6 +142,9 @@ Etter hvert steg kjøres testene, resultatet vises, og vi venter på godkjenning
 - [x] `npm run test:show`: UI-testene i synlig nettleser, én om gangen, med 500 ms pause før hver
       handling (`SLOW_MO`, som også hever tidsgrensen per test til 2 minutter).
       Observert: Google-reklame (overlegg over hele siden) gjør noen tester ustabile, oftere når de går sakte.
+- [x] Reklame blokkeres i `BasePage.goto()` med `page.route` (Googles annonsedomener). Det samme
+      Google-skriptet laster også cookie-vinduet, så det dukker ikke lenger opp; `addLocatorHandler`
+      står igjen som sikkerhetsnett. Etterpå: 0 feil fra reklame; gjenværende feil er «queue full».
 - [ ] Steg 8+: velges sammen med brukeren (produktsøk i UI, kontaktskjema, negative innloggingstester m.m.)
 - [x] Publisert til GitHub: https://github.com/xster1234/automationexercise-playwright
       Push gjøres fra VS Code (Source Control → Sync/Push), fordi terminalen ikke er logget inn på GitHub.
